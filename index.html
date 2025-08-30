@@ -270,8 +270,8 @@
     <script>
         // Data for carousel items and drawer details
         const detailsData = [
-            { title: 'Charging Infra', imgSrc: 'https://plus.unsplash.com/premium_photo-1715639312136-56a01f236440?q=80&w=1714&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Advanced charging infrastructure is crucial for the widespread adoption of electric vehicles, providing fast and reliable power.' },
-            { title: 'Electric Vehicle', imgSrc: 'https://images.unsplash.com/photo-1615901555268-839b7a1ede54?q=80&w=2062&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Sleek and silent, modern electric vehicles offer instant torque and zero tailpipe emissions for a cleaner driving experience.' },
+            { title: 'Charging Infra', imgSrc: 'https://plus.unsplash.com/premium_photo-1715639312136-56a01f236440?q=80&w=1714&auto=format&fit=crop&ixlib-rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Advanced charging infrastructure is crucial for the widespread adoption of electric vehicles, providing fast and reliable power.' },
+            { title: 'Electric Vehicle', imgSrc: 'https://images.unsplash.com/photo-1615901iş-56a01f236440?q=80&w=1714&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Sleek and silent, modern electric vehicles offer instant torque and zero tailpipe emissions for a cleaner driving experience.' },
             { title: 'Electric Trucks', imgSrc: 'https://plus.unsplash.com/premium_photo-1661935334659-a4f95e515c3b?q=80&w=1722&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Electric trucks are revolutionizing logistics with their efficiency, lower maintenance costs, and reduced environmental impact.' },
             { title: 'Hydrogen Trucks', imgSrc: 'https://plus.unsplash.com/premium_photo-1733342421852-3bce709563e4?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'Hydrogen fuel cell trucks offer long range and fast refueling, making them a promising alternative for heavy-duty transport.' },
             { title: 'Super Car', imgSrc: 'https://images.unsplash.com/photo-1648594756894-151b3eb89400?q=80&w=1006&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', description: 'The pinnacle of automotive engineering, supercars combine breathtaking design with unparalleled performance.' },
@@ -315,6 +315,7 @@
         const drawerNextBtn = document.querySelector('.drawer-next');
 
         let currentDrawerIndex = 0;
+        let autoRotateInterval;
 
         function updateCarousel() {
             const rotateY = -currentIndex * angle;
@@ -345,11 +346,22 @@
             updateDrawerContent(index);
             drawer.classList.add('open');
             drawerBackdrop.classList.add('active');
+            clearInterval(autoRotateInterval); // Pause rotation when drawer is open
         }
 
         function closeDrawer() {
             drawer.classList.remove('open');
             drawerBackdrop.classList.remove('active');
+            startAutoRotate(); // Resume rotation when drawer is closed
+        }
+
+        // Function to start/reset auto-rotation
+        function startAutoRotate() {
+            clearInterval(autoRotateInterval); // Clear existing interval
+            autoRotateInterval = setInterval(() => {
+                currentIndex++;
+                updateCarousel();
+            }, 3000);
         }
 
         carouselItems.forEach((item, index) => {
@@ -359,6 +371,7 @@
             item.addEventListener('click', () => {
                 currentIndex = index;
                 updateCarousel();
+                startAutoRotate(); // Reset timer on click
             });
 
             item.querySelector('.view-more-btn').addEventListener('click', (e) => {
@@ -370,11 +383,13 @@
         prevButton.addEventListener('click', () => {
             currentIndex--;
             updateCarousel();
+            startAutoRotate(); // Reset timer on click
         });
 
         nextButton.addEventListener('click', () => {
             currentIndex++;
             updateCarousel();
+            startAutoRotate(); // Reset timer on click
         });
 
         drawerCloseBtn.addEventListener('click', closeDrawer);
@@ -389,6 +404,7 @@
         });
         
         updateCarousel();
+        startAutoRotate(); // Start the auto-rotation initially
     </script>
 </body>
 </html>
